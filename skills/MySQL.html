@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MySQL Projects - Yash Saxena</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin:0; padding:0; font-family:'Poppins',sans-serif; 
+      background:linear-gradient(135deg, #0a0a0a, #1e1e2f);
+      color:#fff; line-height:1.7; padding:40px;
+    }
+    h1 { color:#00d9ff; font-size:2.5rem; text-align:center; margin-bottom:10px; }
+
+    /* Typing Animation */
+    #typing {
+      color:#ffcc00;
+      font-size:1.2rem;
+      text-align:center;
+      margin-bottom:30px;
+      white-space:pre;
+      border-right:3px solid #ffcc00;
+      display:inline-block;
+      overflow:hidden;
+    }
+
+    .glass {
+      background:rgba(255,255,255,0.08);
+      backdrop-filter:blur(12px);
+      border-radius:15px;
+      padding:20px;
+      margin:20px 0;
+      border:1px solid rgba(255,255,255,0.1);
+      box-shadow:0 4px 20px rgba(0,0,0,0.3);
+    }
+    pre { background:#111; padding:15px; border-radius:12px; overflow-x:auto; font-size:0.95rem; }
+    button { margin-top:10px; padding:8px 14px; background:#00d9ff; border:none; border-radius:6px; cursor:pointer; font-weight:bold; transition:0.3s; }
+    button:hover { background:#00aacc; color:#fff; }
+
+    footer { margin-top:40px; padding-top:15px; border-top:1px solid #333; text-align:center; }
+    .nav-btn { background:#00d9ff; color:#000; padding:10px 18px; border-radius:8px; text-decoration:none; font-weight:bold; transition:0.3s; }
+    .nav-btn:hover { background:#00aacc; color:#fff; }
+    footer .links { display:flex; justify-content:space-between; align-items:center; margin-top:15px; flex-wrap:wrap; }
+    footer .links div { margin:5px 0; }
+  </style>
+</head>
+<body>
+
+  <h1>🗄 MySQL Projects</h1>
+  <p id="typing"></p>
+
+  <!-- Glass card SQL Runner -->
+  <div class="glass">
+    <h2>📌 SQL Query Runner (Demo)</h2>
+    <pre id="query">SELECT * FROM students WHERE grade = 'A';</pre>
+    <button onclick="copyQuery()">📋 Copy Query</button>
+    <button onclick="runQuery()">▶ Run Query</button>
+    <div id="result" style="margin-top:10px; font-size:0.95rem; color:#00ffcc;"></div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 Yash Saxena | All Rights Reserved</p>
+    <div class="links">
+      <a href="react.html" class="nav-btn">⬅️ Back</a>
+      <div>
+        <a href="https://github.com/yash-javadeveloper" target="_blank">🐙 GitHub</a> |
+        <a href="https://www.linkedin.com/in/yash-saxenaf" target="_blank">💼 LinkedIn</a>
+      </div>
+  
+    </div>
+  </footer>
+
+  <script>
+    // Typing Animation
+    const textArray = [
+      "Design scalable database schemas...",
+      "Optimize queries with indexes...",
+      "Integrate MySQL with Spring Boot apps...",
+      "Secure data with users and roles..."
+    ];
+    let typingElement = document.getElementById("typing");
+    let textIndex = 0, charIndex = 0, deleting = false;
+
+    function typeAnimation(){
+      let currentText = textArray[textIndex];
+      if(!deleting){
+        typingElement.textContent = currentText.substring(0, charIndex+1);
+        charIndex++;
+        if(charIndex === currentText.length){
+          deleting = true;
+          setTimeout(typeAnimation, 1500); // pause before deleting
+          return;
+        }
+      } else {
+        typingElement.textContent = currentText.substring(0, charIndex-1);
+        charIndex--;
+        if(charIndex === 0){
+          deleting = false;
+          textIndex = (textIndex+1) % textArray.length;
+        }
+      }
+      setTimeout(typeAnimation, deleting ? 60 : 100);
+    }
+    typeAnimation();
+
+    // SQL Runner functions
+    function copyQuery(){
+      navigator.clipboard.writeText(document.getElementById("query").innerText);
+      alert("Query Copied ✅");
+    }
+    function runQuery(){
+      document.getElementById("result").innerText = "✅ Query executed successfully (Demo only)";
+    }
+  </script>
+
+</body>
+</html>

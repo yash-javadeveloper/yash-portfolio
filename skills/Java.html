@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Java Projects</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+  <style>
+    body { background:#0a0a0a; color:#fff; font-family:'Poppins',sans-serif; padding:20px; }
+    h1 { color:#f7d51d; }
+    .demo { margin:20px 0; padding:20px; background:#1a1a1a; border-radius:10px; }
+    h2 { color:#00d9ff; }
+    button { padding:10px 15px; border:none; border-radius:8px; background:#00d9ff; color:#000;
+             font-weight:bold; cursor:pointer; transition:0.3s; }
+    button:hover { background:#00aacc; color:#fff; }
+    footer { margin-top:30px; padding-top:15px; border-top:1px solid #333; text-align:center; }
+    .nav-btn {
+      background: #00d9ff; color:#000; padding:10px 18px; border-radius:8px;
+      text-decoration:none; font-weight:bold; transition:0.3s;
+    }
+    .nav-btn:hover { background:#00aacc; color:#fff; }
+    footer .links {
+      display:flex; justify-content:space-between; align-items:center;
+      margin-top:10px; flex-wrap:wrap;
+    }
+    footer .links div { margin:5px 0; }
+  </style>
+</head>
+<body>
+  <h1>☕ Java Projects</h1>
+
+  <!-- Java Fact Generator -->
+  <div class="demo">
+    <h2>Java Fact Generator</h2>
+    <p id="fact">Click to learn cool Java facts!</p>
+    <button onclick="showFact()">Show Fact</button>
+    <script>
+      const facts = [
+        "Java was created in 1995 by Sun Microsystems.",
+        "The original name of Java was Oak.",
+        "Java is platform-independent because of the JVM.",
+        "Over 3 billion devices run Java!",
+        "Java follows the 'Write Once, Run Anywhere' principle."
+      ];
+      function showFact(){
+        const random = Math.floor(Math.random()*facts.length);
+        document.getElementById("fact").innerText = facts[random];
+      }
+    </script>
+  </div>
+
+  <!-- Java Keywords Game -->
+  <div class="demo">
+    <h2>Guess a Java Keyword</h2>
+    <input type="text" id="keyword" placeholder="Type here..." />
+    <button onclick="checkKeyword()">Check</button>
+    <p id="result"></p>
+    <script>
+      const keywords = ["class","public","static","void","int","new","return","if","else","while"];
+      function checkKeyword(){
+        let input = document.getElementById("keyword").value.trim().toLowerCase();
+        if(keywords.includes(input)){
+          document.getElementById("result").innerText = "✅ Yes, it's a Java keyword!";
+        } else {
+          document.getElementById("result").innerText = "❌ Not a keyword. Try again!";
+        }
+      }
+    </script>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 Yash Saxena | All Rights Reserved</p>
+    <div class="links">
+      <a href="Animations.html" class="nav-btn">⬅️ Back</a>
+      <div>
+        <a href="https://github.com/yash-javadeveloper" target="_blank">🐙 GitHub</a> |
+        <a href="https://www.linkedin.com/in/yash-saxenaf" target="_blank">💼 LinkedIn</a>
+      </div>
+      <a href="SpringBoot.html" class="nav-btn">Next ➡️</a>
+    </div>
+  </footer>
+</body>
+</html>

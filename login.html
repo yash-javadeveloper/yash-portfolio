@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - Yash Saxena</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; font-family:'Poppins',sans-serif; }
+    body {
+      background: linear-gradient(135deg, #0a0a0a, #111, #1a1a1a);
+      height: 100vh; display: flex; justify-content: center; align-items: center;
+    }
+    .login-box {
+      background: rgba(255,255,255,0.05);
+      padding: 40px;
+      border-radius: 20px;
+      width: 350px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.6);
+      backdrop-filter: blur(10px);
+      animation: fadeIn 1.5s ease;
+    }
+   h1 {
+      text-align: center;
+      margin-bottom: 25px;
+      color:#00d9ff;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 25px;
+      color:#00d9ff;
+    }
+    .input-group {
+      margin-bottom: 20px;
+    }
+    .input-group label {
+      display:block; margin-bottom: 8px; color:#fff; font-size:14px;
+    }
+    .input-group input {
+      width:100%; padding:10px; border:none;
+      border-radius:8px; outline:none;
+      background:#1a1a1a; color:#fff;
+    }
+    .btn {
+      width:100%; padding:12px;
+      border:none; border-radius:8px;
+      background:#00d9ff; color:#000;
+      font-weight:bold; cursor:pointer;
+      transition:0.3s;
+    }
+    .btn:hover {
+      background:#00aacc; color:#fff;
+    }
+    .extra-links {
+      margin-top:15px; text-align:center; font-size:14px;
+    }
+    .extra-links a {
+      color:#00d9ff; text-decoration:none;
+    }
+    @keyframes fadeIn {
+      from {opacity:0; transform:translateY(-30px);}
+      to {opacity:1; transform:translateY(0);}
+    }
+  </style>
+</head>
+<body>
+
+  <div class="login-box">
+<h1>Login to Yash Portfolio</h1>
+    
+    <form onsubmit="return loginUser()">
+      <div class="input-group">
+        <label>Email</label>
+        <input type="email" id="email" placeholder="Enter your email" required>
+      </div>
+      <div class="input-group">
+        <label>Password</label>
+        <input type="password" id="password" placeholder="Enter your password" required>
+      </div>
+      <button type="submit" class="btn">Login</button>
+    </form>
+    <div class="extra-links">
+      <p style="margin-top:15px; text-align:center;">
+  Don’t have an account? 
+  <a href="signup.html" style="color:#00d9ff; text-decoration:none; font-weight:bold;">
+    Sign up here
+  </a>
+</p>
+    </div>
+  </div>
+
+  <script>
+  function loginUser(){
+    const email = document.getElementById("email").value;
+    const password = document.getElementById("password").value;
+
+    // Dummy credentials (replace with backend later)
+    if(email === "yash@test.com" && password === "12345"){
+      alert("✅ Login Successful!");
+      localStorage.setItem("isLoggedIn", "true"); // save login session
+      window.location.href = "index.html"; // redirect to homepage
+    } else {
+      alert("❌ Invalid Credentials");
+    }
+    return false;
+  }
+</script>
+
+
+
+
+</body>
+</html>

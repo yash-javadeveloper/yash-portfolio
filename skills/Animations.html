@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JavaScript Animations - Yash Saxena</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      padding: 20px;
+      font-family: 'Poppins', sans-serif;
+      background: #0a0a0a;
+      color: #fff;
+      overflow-x: hidden;
+      transition: background 1s ease;
+    }
+    h1 {
+      text-align: center;
+      color: #ffcc00;
+      margin-bottom: 20px;
+      font-size: 2.5rem;
+    }
+
+    .card {
+      background: #1a1a1a;
+      padding: 20px;
+      border-radius: 12px;
+      margin: 20px auto;
+      max-width: 700px;
+      text-align: center;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+      transition: transform 0.3s ease, background 0.3s ease;
+    }
+    .card:hover {
+      transform: scale(1.03);
+      background: #222;
+    }
+    h2 {
+      color: #00d9ff;
+      margin-bottom: 10px;
+    }
+
+    canvas {
+      background: #111;
+      display: block;
+      margin: 0 auto;
+      border-radius: 12px;
+    }
+
+    #typing {
+      font-size: 1.5rem;
+      border-right: 3px solid #fff;
+      display: inline-block;
+      white-space: nowrap;
+      overflow: hidden;
+      padding: 10px;
+      color: #00d9ff;
+    }
+
+    #stars {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    button {
+      padding: 10px 20px;
+      margin: 10px;
+      font-weight: bold;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: transform 0.2s, background 0.3s;
+    }
+    .btn-primary { background: #00d9ff; color: #000; }
+    .btn-primary:hover { background: #00aacc; color: #fff; transform: scale(1.1); }
+    .btn-danger { background: #ff4c4c; color: #fff; }
+    .btn-danger:hover { background: #cc0000; transform: scale(1.1); }
+
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      padding: 20px;
+      border-top: 1px solid #333;
+    }
+    .nav-btn {
+      background: #00d9ff;
+      color: #000;
+      padding: 10px 18px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: bold;
+      margin: 5px;
+      display: inline-block;
+      transition: 0.3s;
+    }
+    .nav-btn:hover {
+      background: #00aacc;
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>✨ JavaScript Animation Showcase</h1>
+
+  <!-- Bouncing Ball -->
+  <div class="card">
+    <h2>🏀 Bouncing Ball</h2>
+    <canvas id="ballCanvas" width="400" height="200"></canvas>
+  </div>
+
+  <!-- Background Color Animation -->
+  <div class="card">
+    <h2>🎨 Color Changing Background</h2>
+    <button onclick="startColorChange()" class="btn-primary">Start</button>
+    <button onclick="stopColorChange()" class="btn-danger">Stop</button>
+  </div>
+
+  <!-- Typewriter Animation -->
+  <div class="card">
+    <h2>⌨️ Typewriter Effect</h2>
+    <p id="typing"></p>
+  </div>
+
+  <!-- Falling Stars -->
+  <canvas id="stars"></canvas>
+
+  <footer>
+  <p>© 2025 Yash Saxena | All Rights Reserved</p>
+  <div style="margin-top:10px;">
+    <a href="javascript.html" class="nav-btn">⬅️ Back</a>
+    <a href="Java.html" class="nav-btn">Next ➡️</a>
+  </div>
+</footer>
+
+
+  <script>
+    /* 🎾 Bouncing Ball */
+    const canvas = document.getElementById("ballCanvas");
+    const ctx = canvas.getContext("2d");
+    let x = 50, y = 50, dx = 2, dy = 2, radius = 20;
+
+    function drawBall() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.beginPath();
+      ctx.arc(x, y, radius, 0, Math.PI * 2);
+      ctx.fillStyle = "#00d9ff";
+      ctx.fill();
+      ctx.closePath();
+
+      if (x + dx > canvas.width - radius || x + dx < radius) dx = -dx;
+      if (y + dy > canvas.height - radius || y + dy < radius) dy = -dy;
+
+      x += dx;
+      y += dy;
+    }
+    setInterval(drawBall, 10);
+
+    /* 🎨 Background Color Animation */
+    let colorInterval;
+    function startColorChange(){
+      colorInterval = setInterval(()=>{
+        document.body.style.background = `hsl(${Math.floor(Math.random()*360)}, 70%, 10%)`;
+      }, 1000);
+    }
+    function stopColorChange(){
+      clearInterval(colorInterval);
+      document.body.style.background = "#0a0a0a";
+    }
+
+    /* ⌨️ Typewriter Animation */
+    const texts = ["JavaScript makes pages alive!", "Animations bring fun!", "Let's learn by doing!"];
+    let typingElem = document.getElementById("typing");
+    let textIndex = 0, charIndex = 0;
+
+    function typeWriter(){
+      if(charIndex < texts[textIndex].length){
+        typingElem.textContent += texts[textIndex].charAt(charIndex);
+        charIndex++;
+        setTimeout(typeWriter, 100);
+      } else {
+        setTimeout(()=>{
+          typingElem.textContent = "";
+          charIndex = 0;
+          textIndex = (textIndex + 1) % texts.length;
+          typeWriter();
+        }, 2000);
+      }
+    }
+    typeWriter();
+
+    /* 🌌 Falling Stars */
+    const starCanvas = document.getElementById("stars");
+    const sctx = starCanvas.getContext("2d");
+    function resizeStars(){
+      starCanvas.width = window.innerWidth;
+      starCanvas.height = window.innerHeight;
+    }
+    resizeStars();
+    window.addEventListener("resize", resizeStars);
+
+    let stars = [];
+    for(let i=0;i<100;i++){
+      stars.push({x:Math.random()*starCanvas.width,y:Math.random()*starCanvas.height,r:Math.random()*2+1,dy:Math.random()*2+1});
+    }
+
+    function animateStars(){
+      sctx.clearRect(0,0,starCanvas.width,starCanvas.height);
+      sctx.fillStyle="#fff";
+      stars.forEach(star=>{
+        sctx.beginPath();
+        sctx.arc(star.x,star.y,star.r,0,Math.PI*2);
+        sctx.fill();
+        star.y += star.dy;
+        if(star.y>starCanvas.height){ star.y=0; star.x=Math.random()*starCanvas.width; }
+      });
+      requestAnimationFrame(animateStars);
+    }
+    animateStars();
+  </script>
+
+</body>
+</html>
